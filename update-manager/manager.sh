@@ -153,7 +153,7 @@ vesktop_pids() {
         executable=$(readlink -f "$proc/exe" 2>/dev/null) || continue
         [[ "$executable" == "$VESKTOP_EXE" ]] || continue
 
-        cmdline=$(tr '\0' ' ' < "$proc/cmdline" 2>/dev/null) || continue
+        cmdline=$(tr '\0' ' ' <"$proc/cmdline" 2>/dev/null) || continue
         [[ "$cmdline" == *"--type="* ]] && continue
 
         printf '%s\n' "${proc##*/}"
@@ -199,9 +199,9 @@ launch_vesktop() {
         --quiet \
         --no-block \
         "$VESKTOP_EXE" --disable-hdr || {
-            log "ERROR: Could not start the Vesktop launcher."
-            return 1
-        }
+        log "ERROR: Could not start the Vesktop launcher."
+        return 1
+    }
 
     for ((elapsed = 0; elapsed < 20; elapsed++)); do
         if vesktop_running; then
@@ -555,6 +555,11 @@ apply_updates() {
     }
 
     log "Update, fork synchronisation, and build completed successfully."
+    notify-send \
+        --app-name="Vencord Update Manager" \
+        --urgency=normal \
+        "Vencord update successful" \
+        "The vencord update completed successfully."
     return 0
 }
 
