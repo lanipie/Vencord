@@ -577,6 +577,7 @@ ask_user() {
             --app-name="Vencord Update Manager" \
             --urgency=normal \
             --wait \
+            --expire-time=20000 \
             --action=do="Do it" \
             --action=later=Later \
             "Vencord updates available" \
